@@ -6,13 +6,13 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT
+DATA_DIR = ROOT / "data"
 FIGURES_DIR = ROOT / "outputs" / "figures"
 MODELS_DIR = ROOT / "outputs" / "models"
 
 
 def load_csv(name: str) -> pd.DataFrame:
-    """Load a dataset CSV from the project root."""
+    """Load a dataset CSV from the data directory."""
     path = DATA_DIR / name
     if not path.is_file():
         raise FileNotFoundError(f"Required dataset not found: {path}")
