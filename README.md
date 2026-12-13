@@ -28,6 +28,7 @@ Tournament*. Research Square preprint. DOI:
 ## Project structure
 
 ```text
+app.py                   Interactive Streamlit dashboard
 data/                    CSV datasets and SQLite database
 notebooks/               Ordered Jupyter analysis notebooks
 src/                     Shared loading helpers and notebook builders
@@ -112,3 +113,13 @@ requirements.txt         Python dependencies
    ```powershell
    jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
    ```
+
+## How I run the dashboard
+
+I present the same analysis interactively in the Streamlit dashboard; its
+figures and model/simulation summaries reuse the notebook outputs rather than
+introducing new findings. From the project root, I run:
+
+```powershell
+streamlit run app.py
+```

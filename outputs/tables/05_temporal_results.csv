@@ -1,0 +1,7 @@
+method,accuracy,log_loss,multiclass_brier
+Higher Elo wins,0.75,,0.5
+Higher market value wins,0.75,,0.5
+Majority class,0.5,,1.0
+Logistic regression,0.40625,1.7209704877446683,0.7902938568512563
+Random forest,0.40625,1.1316349066450906,0.6733215843509586
+Gradient boosting,0.40625,1.1852639210106397,0.7189967128608319

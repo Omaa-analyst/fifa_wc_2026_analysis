@@ -248,6 +248,9 @@ for name, pred in temporal_predictions.items():
                           "log_loss": ll, "multiclass_brier": multiclass_brier(y_test, proba)})
 temporal_results = pd.DataFrame(temporal_rows).sort_values("accuracy", ascending=False)
 display(temporal_results.round(4))
+tables_dir = ROOT / "outputs" / "tables"
+tables_dir.mkdir(parents=True, exist_ok=True)
+temporal_results.to_csv(tables_dir / "05_temporal_results.csv", index=False)
 """)
 md("""### Takeaway
 
@@ -334,6 +337,7 @@ cv_summary = cv_results.groupby("method").agg(
     mean_log_loss=("log_loss", "mean"), sd_log_loss=("log_loss", "std"),
     mean_brier=("brier", "mean"), sd_brier=("brier", "std")).reset_index()
 display(cv_summary.sort_values("mean_log_loss", na_position="last").round(4))
+cv_summary.to_csv(tables_dir / "05_cv_summary.csv", index=False)
 """)
 md("""### Takeaway
 

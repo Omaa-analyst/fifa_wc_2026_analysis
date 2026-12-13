@@ -267,6 +267,9 @@ team_reach = teams[["team_id", "team_name", "group_letter", "elo_rating"]].copy(
 team_reach[stage_names] = reach_probabilities
 team_reach = team_reach.sort_values(["Title", "elo_rating"], ascending=[False, False]).reset_index(drop=True)
 team_reach["title_rank"] = team_reach["Title"].rank(method="min", ascending=False).astype(int)
+tables_dir = ROOT / "outputs" / "tables"
+tables_dir.mkdir(parents=True, exist_ok=True)
+team_reach.to_csv(tables_dir / "07_simulation_team_odds.csv", index=False)
 display(team_reach[["team_name", "group_letter", "elo_rating", "Round of 32", "Round of 16",
                     "Quarter-finals", "Semi-finals", "Final", "Title"]].round(4))
 """)

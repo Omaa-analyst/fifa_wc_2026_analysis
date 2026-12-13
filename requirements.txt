@@ -8,3 +8,5 @@ statsmodels>=0.14
 shap>=0.44
 jupyter>=1.0
 nbconvert>=7.0
+plotly>=5.18
+streamlit>=1.49
